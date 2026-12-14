@@ -85,7 +85,14 @@
   // No artwork or wedding details depend on animation initialization succeeding.
   $('.hero').setAttribute('data-ambient','');
   $('.calendar-scene').setAttribute('data-ambient','');
-  if ('IntersectionObserver' in window) {
+  // Observers arm only when the invitation opens (startMotion, called from
+  // revealInvitation): arming them at page load let one-shot animations
+  // (leaf-unfold, in-view reveals) play out unseen behind the opaque gate,
+  // so phones whose intro took seconds showed a static site afterwards.
+  let motionStarted=false;
+  function startMotion() {
+    if (motionStarted || !('IntersectionObserver' in window))return;
+    motionStarted=true;
     const reveals = new IntersectionObserver((entries,observer) => {
       for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
     }, {threshold:.08});
@@ -151,6 +158,7 @@
     startMusic(); // No-op if already started on open; covers Escape and deep links.
     video.pause(); cover.classList.add('is-leaving');
     document.body.classList.remove('cover-visible'); document.body.classList.add('invitation-open');
+    startMotion();
     main.inert=false;header.inert=false;footer.inert=false;
     $('#hero-title').focus({preventScroll:true});
     setTimeout(()=>{cover.hidden=true;},reduced.matches?0:600);

@@ -14,6 +14,10 @@
       }
     },
     {
+      "name": "Motion system arms only after opening (nothing plays unseen behind the gate)",
+      "passed": true
+    },
+    {
       "name": "Opening tap starts inline muted video",
       "passed": true
     },
@@ -153,7 +157,7 @@
       "name": "Reduced motion still plays the user-tapped intro video",
       "passed": true,
       "detail": {
-        "time": 0.417,
+        "time": 0.4134,
         "paused": false
       }
     },

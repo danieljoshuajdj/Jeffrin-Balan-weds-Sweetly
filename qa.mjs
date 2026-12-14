@@ -29,6 +29,7 @@ try {
   await metrics(390);await navigate();
   record('Cover starts closed, video paused, main inaccessible behind it',await evaluate("!document.querySelector('#cover').hidden && document.querySelector('#intro-video').paused && document.querySelector('#intro-video').currentTime===0 && document.querySelector('main').inert"));
   await until("document.querySelector('#intro-video').readyState>=2");record('Intro video and music preload at page load, before opening',await evaluate("document.querySelector('#intro-video').readyState>=2 && document.querySelector('#intro-video').buffered.length>0 && !!document.querySelector('.music-toggle') && document.querySelector('.music-toggle').getAttribute('aria-pressed')==='false'"),await evaluate("({readyState:document.querySelector('#intro-video').readyState,buffered:document.querySelector('#intro-video').buffered.length?document.querySelector('#intro-video').buffered.end(0):0,music:document.querySelector('.music-toggle')?.textContent})"));
+  record('Motion system arms only after opening (nothing plays unseen behind the gate)',await evaluate("!document.body.classList.contains('motion-ready') && document.body.classList.contains('cover-visible')"));
   await shot('cover-390.png');
   await send('Input.dispatchMouseEvent',{type:'mousePressed',x:195,y:430,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:195,y:430,button:'left',clickCount:1});
   await delay(500);
@@ -65,8 +66,10 @@ try {
   await until("document.querySelector('#cover').hidden");
   await evaluate("document.querySelector('#celebrate').click()");
   record('Reduced-motion phones still get the tap-triggered celebration burst',await evaluate("document.querySelectorAll('.celebration-particle').length===25"));
-  await evaluate("document.querySelector('#invitation').scrollIntoView({behavior:'instant'})");await delay(1300);
-  record('Reduced-motion phones still get scroll animations after opening',await evaluate("document.querySelector('#invitation [data-reveal]')?.classList.contains('is-visible') && getComputedStyle(document.querySelector('#invitation [data-reveal]')).opacity==='1' && !document.body.classList.contains('motion-paused')"));
+  await evaluate("document.querySelector('#invitation').scrollIntoView({behavior:'instant'})");await delay(400);
+  const revealAnimating=await until("document.querySelector('#invitation [data-reveal]')?.getAnimations().some(a=>a.playState==='running')",2500);
+  await delay(1100);
+  record('Reduced-motion phones still get scroll animations after opening',await evaluate("document.querySelector('#invitation [data-reveal]')?.classList.contains('is-visible') && getComputedStyle(document.querySelector('#invitation [data-reveal]')).opacity==='1' && !document.body.classList.contains('motion-paused')") && revealAnimating);
   await send('Emulation.setEmulatedMedia',{features:[]});await navigate();await evaluate("document.querySelector('#cover').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await delay(650);
   record('Escape on the gate immediately unlocks content',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert"));
   await navigate();await evaluate("document.querySelector('#open-invitation').click(); document.querySelector('#intro-video').dispatchEvent(new Event('error'))");await delay(650);
