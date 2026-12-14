@@ -99,17 +99,18 @@
     document.querySelectorAll('[data-ambient]').forEach(node => ambient.observe(node));
     document.body.classList.add('motion-ready');
   }
-  // No manual motion button: decorative motion pauses automatically for
-  // reduced-motion preferences and while the page is hidden.
-  let manualPause = reduced.matches;
+  // No manual motion button. Decorative motion pauses only while the page
+  // is hidden: many phones report reduced-motion from OS animator settings
+  // (e.g. Android "Remove animations"), but the guest's explicit opening
+  // tap is consent to play the intro and the site's animations, so those
+  // run after opening regardless (see the scoped CSS media query).
   function updateMotion() {
-    document.body.classList.toggle('motion-paused',manualPause || document.hidden || reduced.matches);
+    document.body.classList.toggle('motion-paused',document.hidden);
   }
   document.addEventListener('visibilitychange',()=>{
     updateMotion(); clearInterval(countdownTimer);
     if (!document.hidden) { tick(); if(validDate && date.getTime()>Date.now()) countdownTimer=setInterval(tick,1000); }
   });
-  reduced.addEventListener('change',()=>{manualPause=reduced.matches;updateMotion();});
   updateMotion();
 
   const photoDialog = $('#photo-dialog');
@@ -125,7 +126,6 @@
   let celebrationCleanup;
   $('#celebrate').addEventListener('click',()=>{
     $('#celebration-status').textContent = 'With love, from Jeffrin and Sweetly.';
-    if (reduced.matches || manualPause) return;
     const layer = $('#celebration-layer'); layer.replaceChildren(); clearTimeout(celebrationCleanup);
     const shades = ['#b8c2a8','#8e9b76','#c5b38e','#d9b5ab','#b8796c','#e5d6c4'];
     for(let i=0;i<25;i++) {

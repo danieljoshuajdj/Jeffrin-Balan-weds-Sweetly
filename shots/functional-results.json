@@ -153,12 +153,16 @@
       "name": "Reduced motion still plays the user-tapped intro video",
       "passed": true,
       "detail": {
-        "time": 0.4112,
+        "time": 0.417,
         "paused": false
       }
     },
     {
-      "name": "Reduced motion disables particle effects",
+      "name": "Reduced-motion phones still get the tap-triggered celebration burst",
+      "passed": true
+    },
+    {
+      "name": "Reduced-motion phones still get scroll animations after opening",
       "passed": true
     },
     {

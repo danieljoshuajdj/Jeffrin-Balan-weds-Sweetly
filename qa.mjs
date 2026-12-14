@@ -64,7 +64,9 @@ try {
   record('Reduced motion still plays the user-tapped intro video',await evaluate("document.querySelector('#intro-video').currentTime>0 && !document.querySelector('#intro-video').paused && !document.querySelector('#cover').hidden"),await evaluate("({time:document.querySelector('#intro-video').currentTime,paused:document.querySelector('#intro-video').paused})"));
   await until("document.querySelector('#cover').hidden");
   await evaluate("document.querySelector('#celebrate').click()");
-  record('Reduced motion disables particle effects',await evaluate("document.querySelectorAll('.celebration-particle').length===0"));
+  record('Reduced-motion phones still get the tap-triggered celebration burst',await evaluate("document.querySelectorAll('.celebration-particle').length===25"));
+  await evaluate("document.querySelector('#invitation').scrollIntoView({behavior:'instant'})");await delay(1300);
+  record('Reduced-motion phones still get scroll animations after opening',await evaluate("document.querySelector('#invitation [data-reveal]')?.classList.contains('is-visible') && getComputedStyle(document.querySelector('#invitation [data-reveal]')).opacity==='1' && !document.body.classList.contains('motion-paused')"));
   await send('Emulation.setEmulatedMedia',{features:[]});await navigate();await evaluate("document.querySelector('#cover').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await delay(650);
   record('Escape on the gate immediately unlocks content',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert"));
   await navigate();await evaluate("document.querySelector('#open-invitation').click(); document.querySelector('#intro-video').dispatchEvent(new Event('error'))");await delay(650);

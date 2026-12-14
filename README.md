@@ -27,7 +27,7 @@ Footer: the Invite Lime brand block (icon + wordmark on a shared plate, "Made wi
 - Native text masks, ink drawing, individually unfolding botanical leaves, paper unfolding, ribbon drawing, floating petals, twinkling stars, a pulsing calendar mark, and a short tap-triggered celebration.
 - All interactions work without hover. Scroll remains native.
 - Entrance animations run once. Ambient decorations pause offscreen and when the page is hidden.
-- Reduced-motion support: decorative motion pauses automatically for reduced-motion preferences and while the page is hidden. Reduced motion bypasses the video on opening and disables decorative effects.
+- Motion on phones: many Android phones report reduced-motion from OS animator settings ("Remove animations"), which calms animation behind the opening gate; after the guest's explicit opening tap, the intro video, entrance/scroll animations and transitions all run regardless, and decorative motion pauses only while the page is hidden.
 - Local optimized WOFF2 fonts, WebP imagery, and inline SVG. No external requests are required to render the site.
 
 ## Integration boundary
