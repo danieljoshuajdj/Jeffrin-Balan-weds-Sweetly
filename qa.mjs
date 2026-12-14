@@ -68,11 +68,13 @@ try {
   await send('Emulation.setEmulatedMedia',{features:[]});await navigate();await evaluate("document.querySelector('#cover').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await delay(650);
   record('Escape on the gate immediately unlocks content',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert"));
   await navigate();await evaluate("document.querySelector('#open-invitation').click(); document.querySelector('#intro-video').dispatchEvent(new Event('error'))");await delay(650);
-  record('Playback error safely unlocks content',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert"));
+  record('Playback error shows replay instead of skipping the intro',await evaluate("!document.querySelector('#retry-intro').hidden && !document.querySelector('#cover').hidden"));
   await navigate();
   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:195,y:422,id:1}]});await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(600);
   record('Touch tap on the gate starts the video and the music',await evaluate("document.querySelector('#intro-video').currentTime>0 && document.querySelector('.music-toggle')?.getAttribute('aria-pressed')==='true'"));
   await until("document.querySelector('#cover').hidden");
+  await evaluate("document.querySelector('#invitation').scrollIntoView({behavior:'instant'})");await delay(1200);
+  record('Scroll reveal animations run after opening',await evaluate("document.querySelector('#invitation [data-reveal]')?.classList.contains('is-visible') && !document.body.classList.contains('motion-paused')"));
   await navigate();await evaluate("window.__realPlay=HTMLVideoElement.prototype.play;HTMLVideoElement.prototype.play=()=>Promise.reject(new Error('blocked'))");
   await send('Input.dispatchMouseEvent',{type:'mousePressed',x:195,y:422,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:195,y:422,button:'left',clickCount:1});await delay(600);
   record('Blocked video shows replay and music still starts',await evaluate("!document.querySelector('#retry-intro').hidden && !document.querySelector('#cover').hidden && document.querySelector('.music-toggle')?.getAttribute('aria-pressed')==='true'"));
@@ -85,6 +87,12 @@ try {
   const autoOpened=await until("document.querySelector('#cover').hidden",12000);
   await evaluate("HTMLVideoElement.prototype.play=window.__realPlay");
   record('Blocked video auto-opens after the fallback delay',autoOpened);
+  await navigate();await evaluate("window.__realPlay=HTMLVideoElement.prototype.play;HTMLVideoElement.prototype.play=()=>Promise.resolve()");
+  await evaluate("document.querySelector('#open-invitation').click()");await delay(3000);
+  record('Silently stalled video (play resolves, still paused) shows replay',await evaluate("!document.querySelector('#retry-intro').hidden && document.querySelector('#intro-video').paused"));
+  await evaluate("HTMLVideoElement.prototype.play=window.__realPlay;document.querySelector('#retry-intro').click()");await delay(500);
+  record('Replay after a silent stall plays the video',await evaluate("document.querySelector('#intro-video').currentTime>0 && !document.querySelector('#intro-video').paused"));
+  await until("document.querySelector('#cover').hidden");
   await navigate('#celebration');record('Deep links bypass the cover',await evaluate("!document.body.classList.contains('cover-visible')"));
   await send('Page.reload');await delay(700);record('Refresh returns to the opening gate at the top, hash cleared',await evaluate("!document.querySelector('#cover').hidden && document.body.classList.contains('cover-visible') && document.querySelector('main').inert && scrollY===0 && location.hash===''"),await evaluate("({scrollY,hash:location.hash,type:performance.getEntriesByType('navigation')[0]?.type})"));
   await evaluate("document.querySelector('#cover').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await delay(700);record('Opening after a refresh lands at the top of the site',await evaluate("document.querySelector('#cover').hidden && scrollY===0 && !document.querySelector('main').inert"));

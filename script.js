@@ -205,23 +205,46 @@
   // desktop and WebViews), then try the muted video. Neither blocks the
   // other, and an explicit tap plays the intro even with Reduce Motion on
   // (that preference now only affects decorative CSS/transitions).
+  function showRetry(){
+    if(opened)return;
+    playing=false;retry.hidden=false;
+  }
   function openInvitation(){
     if(playing||opened)return;
     playing=true;cover.classList.add('is-playing');retry.hidden=true;
     startMusic();
     video.muted=true;video.defaultMuted=true;
-    video.currentTime=0;
+    // Seeking before any data is loaded can abort play() on iOS/WebKit;
+    // only rewind once the video actually has data.
+    if(video.readyState>0)video.currentTime=0;
     let attempt;
     try { attempt=video.play(); }
-    catch { revealInvitation(); return; }
+    catch {
+      // Do not skip straight into the site: offer replay first (some
+      // Android/WebView players throw here), with the timed fallback below.
+      showRetry();
+      setTimeout(()=>{ if(!opened && video.currentTime<0.05)revealInvitation(); },10000);
+      return;
+    }
     if(attempt && attempt.catch)attempt.catch(()=>{
       if(opened)return;
-      playing=false;retry.hidden=false;
+      showRetry();
       setTimeout(()=>{ if(!opened && video.currentTime<0.05)revealInvitation(); },10000);
     });
+    // Silent-stall detection: some iOS/WebView players resolve play() yet
+    // never start (still paused at 0). Surface the replay path instead of
+    // leaving the gate stuck on the poster.
+    setTimeout(()=>{
+      if(playing && !opened && video.paused && video.currentTime<0.05)showRetry();
+    },2500);
+    // Unconditional failsafe: the gate can never trap a guest, even if the
+    // video stalls mid-play. A normal 2.9s intro ends long before this.
     clearTimeout(safetyTimer);
-    safetyTimer=setTimeout(()=>{ if(!opened && video.currentTime<0.05)revealInvitation(); },15000);
+    safetyTimer=setTimeout(revealInvitation,12000);
   }
+  video.addEventListener('pause',()=>{
+    if(playing && !opened && !video.ended && video.currentTime<video.duration)showRetry();
+  });
   ['touchend','click'].forEach(type=>{
     $('#open-invitation').addEventListener(type,openInvitation,{passive:true});
     retry.addEventListener(type,openInvitation,{passive:true});
@@ -238,14 +261,20 @@
   function resumeMedia(){
     if(musicWanted && audio && audio.paused)playMusic();
     if(playing && !opened && video.paused && retry.hidden){
-      try { const attempt=video.play(); if(attempt&&attempt.catch)attempt.catch(()=>{playing=false;retry.hidden=false;}); }
-      catch { playing=false;retry.hidden=false; }
+      try { const attempt=video.play(); if(attempt&&attempt.catch)attempt.catch(showRetry); }
+      catch { showRetry(); }
     }
   }
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden)resumeMedia(); });
   window.addEventListener('pageshow',resumeMedia);
-  video.addEventListener('ended',revealInvitation);
-  video.addEventListener('error',()=>{if(playing)revealInvitation();});
+  // Guard 'ended': an unloaded/failed video can fire it at duration 0 on
+  // some Android players, which used to skip straight into the site.
+  video.addEventListener('ended',()=>{ if(video.duration>0)revealInvitation(); });
+  video.addEventListener('error',()=>{
+    if(!playing||opened)return;
+    showRetry();
+    setTimeout(()=>{ if(!opened && video.currentTime<0.05)revealInvitation(); },10000);
+  });
   // Maintain a usable keyboard boundary among the cover actions currently
   // visible (the open button, plus the replay button if it was shown).
   cover.addEventListener('keydown',event=>{
