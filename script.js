@@ -142,11 +142,12 @@
   // The cover is enabled last, so a scripting failure can never trap a guest.
   const cover = $('#cover'); const video = $('#intro-video');
   const main = $('#main'); const header = $('.site-header'); const footer = $('footer');
-  let opened=false,playing=false,safetyTimer,coverTimer,audio,musicControl;
+  let opened=false,playing=false,safetyTimer,coverTimer,audio,musicControl,musicWanted=false;
+  const retry=$('#retry-intro');
   const finalImage = $('.final-frame');
   if (finalImage.decode) finalImage.decode().catch(()=>{});
   function revealInvitation() {
-    if(opened)return; opened=true;clearTimeout(safetyTimer);clearTimeout(coverTimer);
+    if(opened)return; opened=true;clearTimeout(safetyTimer);clearTimeout(coverTimer);retry.hidden=true;
     startMusic(); // No-op if already started on open; covers Escape and deep links.
     video.pause(); cover.classList.add('is-leaving');
     document.body.classList.remove('cover-visible'); document.body.classList.add('invitation-open');
@@ -168,40 +169,93 @@
     if(!musicControl)return;
     musicControl.textContent='Music unavailable';musicControl.disabled=true;
   }
+  function playMusic(onError) {
+    if(!audio)return;
+    const fail=onError||renderMusic;
+    // Called synchronously inside a trusted tap handler: no await/timers first.
+    try { const attempt=audio.play(); if(attempt && attempt.catch)attempt.catch(fail); }
+    catch { fail(); }
+  }
   function initMusic() {
     if (audio || !wedding.musicUrl || !safeUrl(wedding.musicUrl))return;
-    audio = new Audio(safeUrl(wedding.musicUrl)); audio.loop=true; audio.preload='auto';
+    audio = $('#music') || new Audio(); audio.loop=true; audio.preload='auto';
+    const trackUrl=safeUrl(wedding.musicUrl);
+    if(audio.dataset.src!==trackUrl){ audio.src=trackUrl; audio.dataset.src=trackUrl; }
     audio.load(); // begin fetching now, while the guest reads the opening gate
     musicControl=document.createElement('button');musicControl.className='music-toggle';musicControl.type='button';
     musicControl.addEventListener('click',()=>{
-      if(audio.paused)audio.play().catch(musicUnavailable);
-      else audio.pause();
+      if(audio.paused){ musicWanted=true; playMusic(musicUnavailable); }
+      else { musicWanted=false; audio.pause(); }
     });
     audio.addEventListener('play',renderMusic);audio.addEventListener('pause',renderMusic);
+    audio.addEventListener('canplay',()=>{ if(musicWanted && audio.paused)playMusic(); });
     audio.addEventListener('error',musicUnavailable);
     renderMusic();document.body.append(musicControl);
   }
   function startMusic() {
     initMusic();
     if(!audio)return;
-    // Browsers only allow this after a guest gesture (opening the cover);
-    // a deep-link visit leaves the control paused for the guest to tap.
-    audio.play().catch(renderMusic);
+    musicWanted=true;
+    // Browsers only allow audible playback after a guest gesture (opening
+    // the cover); a deep-link visit leaves the control paused for the guest.
+    playMusic();
   }
-  $('#open-invitation').addEventListener('click',()=>{
-    if(playing||opened)return;playing=true;cover.classList.add('is-playing');startMusic();
-    if(reduced.matches){revealInvitation();return;}
+  // Mobile-safe opening: start the music first, synchronously inside the
+  // trusted tap (touchend is the gesture iOS WebKit honours; click covers
+  // desktop and WebViews), then try the muted video. Neither blocks the
+  // other, and an explicit tap plays the intro even with Reduce Motion on
+  // (that preference now only affects decorative CSS/transitions).
+  function openInvitation(){
+    if(playing||opened)return;
+    playing=true;cover.classList.add('is-playing');retry.hidden=true;
+    startMusic();
+    video.muted=true;video.defaultMuted=true;
     video.currentTime=0;
-    const attempt=video.play();if(attempt)attempt.catch(revealInvitation);
-    safetyTimer=setTimeout(revealInvitation,12000);
+    let attempt;
+    try { attempt=video.play(); }
+    catch { revealInvitation(); return; }
+    if(attempt && attempt.catch)attempt.catch(()=>{
+      if(opened)return;
+      playing=false;retry.hidden=false;
+      setTimeout(()=>{ if(!opened && video.currentTime<0.05)revealInvitation(); },10000);
+    });
+    clearTimeout(safetyTimer);
+    safetyTimer=setTimeout(()=>{ if(!opened && video.currentTime<0.05)revealInvitation(); },15000);
+  }
+  ['touchend','click'].forEach(type=>{
+    $('#open-invitation').addEventListener(type,openInvitation,{passive:true});
+    retry.addEventListener(type,openInvitation,{passive:true});
   });
+  // Recovery layers: retry rejected audio on the next tap anywhere (the
+  // music toggle handles its own taps), on canplay (in initMusic), and
+  // resume both elements after an app switch.
+  function retryMusicFromGesture(event){
+    if(event.target.closest?.('.music-toggle'))return;
+    if(musicWanted && audio && audio.paused && (playing||opened))playMusic();
+  }
+  document.addEventListener('touchend',retryMusicFromGesture,true);
+  document.addEventListener('click',retryMusicFromGesture,true);
+  function resumeMedia(){
+    if(musicWanted && audio && audio.paused)playMusic();
+    if(playing && !opened && video.paused && retry.hidden){
+      try { const attempt=video.play(); if(attempt&&attempt.catch)attempt.catch(()=>{playing=false;retry.hidden=false;}); }
+      catch { playing=false;retry.hidden=false; }
+    }
+  }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden)resumeMedia(); });
+  window.addEventListener('pageshow',resumeMedia);
   video.addEventListener('ended',revealInvitation);
   video.addEventListener('error',()=>{if(playing)revealInvitation();});
-  // Maintain a usable keyboard boundary: the open button is the only
-  // focusable control on the cover, so Tab keeps focus on it.
+  // Maintain a usable keyboard boundary among the cover actions currently
+  // visible (the open button, plus the replay button if it was shown).
   cover.addEventListener('keydown',event=>{
     if(event.key==='Escape'){event.preventDefault();revealInvitation();}
-    if(event.key==='Tab'){event.preventDefault();$('#open-invitation').focus();}
+    if(event.key==='Tab'){
+      event.preventDefault();
+      const controls=retry.hidden?[$('#open-invitation')]:[$('#open-invitation'),retry];
+      const index=Math.max(0,controls.indexOf(document.activeElement));
+      controls[(index+(event.shiftKey?-1:1)+controls.length)%controls.length].focus();
+    }
   });
   // Refreshing always restarts at the opening gate, at the top of the page:
   // the URL may still carry a section hash from in-page links, and the browser

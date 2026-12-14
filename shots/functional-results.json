@@ -9,7 +9,7 @@
       "passed": true,
       "detail": {
         "readyState": 4,
-        "buffered": 2.872375,
+        "buffered": 2.866667,
         "music": "♪ Play music"
       }
     },
@@ -21,8 +21,8 @@
       "name": "Video hands off to accessible native hero",
       "passed": true,
       "detail": {
-        "time": 2.872375,
-        "duration": 2.872375,
+        "time": 2.866667,
+        "duration": 2.866667,
         "ended": true,
         "focus": "hero-title"
       }
@@ -150,8 +150,12 @@
       "passed": true
     },
     {
-      "name": "Reduced motion bypasses video immediately",
-      "passed": true
+      "name": "Reduced motion still plays the user-tapped intro video",
+      "passed": true,
+      "detail": {
+        "time": 0.4086,
+        "paused": false
+      }
     },
     {
       "name": "Reduced motion disables particle effects",
@@ -163,6 +167,22 @@
     },
     {
       "name": "Playback error safely unlocks content",
+      "passed": true
+    },
+    {
+      "name": "Touch tap on the gate starts the video and the music",
+      "passed": true
+    },
+    {
+      "name": "Blocked video shows replay and music still starts",
+      "passed": true
+    },
+    {
+      "name": "Replay button retries and plays the intro video",
+      "passed": true
+    },
+    {
+      "name": "Blocked video auto-opens after the fallback delay",
       "passed": true
     },
     {

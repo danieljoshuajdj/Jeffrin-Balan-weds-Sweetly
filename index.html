@@ -23,12 +23,14 @@
   </defs></svg>
 
   <div id="cover" class="cover" hidden role="dialog" aria-modal="true" aria-label="Open the wedding invitation">
-    <video id="intro-video" class="cinema-frame" muted playsinline preload="auto" poster="assets/first-frame.webp" aria-hidden="true"><source src="assets/intro.mp4" type="video/mp4"></video>
+    <video id="intro-video" class="cinema-frame" muted playsinline webkit-playsinline x5-playsinline preload="auto" poster="assets/first-frame.webp" aria-hidden="true"><source src="assets/intro.mp4" type="video/mp4"></video>
     <button id="open-invitation" class="cover-open" aria-label="Open our wedding invitation">
       <span class="cover-top"><span class="eyebrow">THE WEDDING INVITATION</span><span class="cover-monogram">J <i>&</i> S</span></span>
       <span class="cover-bottom"><span class="script">You’re invited</span><span class="open-label">TAP TO OPEN OUR INVITATION <span>↗</span></span></span>
     </button>
+    <button id="retry-intro" class="retry-intro" type="button" hidden>Tap to replay animation</button>
   </div>
+  <audio id="music" preload="auto" loop aria-hidden="true"></audio>
 
   <header class="site-header" id="top">
     <a href="#home" class="monogram" aria-label="Jeffrin and Sweetly, home">J<span>&</span>S<span class="brand-dot">.</span></a>

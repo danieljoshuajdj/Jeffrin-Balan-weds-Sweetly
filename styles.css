@@ -41,6 +41,8 @@ button,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}butto
 .music-toggle{position:fixed;right:20px;bottom:20px;z-index:20;border:1px solid #b8b69b70;border-radius:30px;min-height:44px;min-width:44px;padding:8px 14px;background:#fffdf7ed;display:flex;align-items:center;gap:9px;color:var(--olive-deep);box-shadow:0 2px 8px #4a403308;font-size:12px;letter-spacing:.3px}
 .cover-visible .music-toggle{visibility:hidden}
 @media(max-width:767px){.music-toggle{right:14px;bottom:14px}}
+/* Video-rejection recovery on the gate (shown only if inline playback is blocked). */
+.retry-intro{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;min-height:44px;padding:10px 18px;border:1px solid #b8b69b70;border-radius:30px;background:#fffdf7ed;color:var(--olive-deep);box-shadow:0 2px 8px #4a403308;font-size:12px;white-space:nowrap}
 /* Footer wishes contact and Invite Lime brand block (logo/design from template-20). */
 footer{display:block;padding:44px 5% 84px;text-align:center}
 .footer-wishes{margin-top:26px}

@@ -2,7 +2,7 @@
 
 | Local asset | Source and permissions |
 | --- | --- |
-| `assets/intro.mp4` | User-supplied watercolor envelope footage, copied without changing the choreography. 720 × 1280, 86 frames at 30 fps; approximately 2.87 seconds, not the eight seconds described in the brief. The original remains untouched. |
+| `assets/intro.mp4` | User-supplied watercolor envelope footage, copied without changing the choreography; the serving copy was then re-encoded for mobile inline playback (H.264 Main profile level 4.0, yuv420p, faststart, silent track removed — same frames, dimensions and duration). 720 × 1280, 86 frames at 30 fps; approximately 2.87 seconds, not the eight seconds described in the brief. The original remains untouched. |
 | `assets/first-frame.webp`, `assets/final-frame.webp` | Extracted directly from the first and last decoded frames of the supplied delivery video. |
 | `assets/couple.webp`, `assets/couple-preview.webp` | Optimized full-view and 650px preview copies of the supplied Back-to-Back Wedding Couple Portrait.png. Original remains untouched. |
 | `assets/botanical.svg`, inline botanical leaves, line flourishes, rings, ribbon, heart and star artwork | Original supporting SVG artwork created for this invitation. No stock-art license dependencies. The detailed watercolor hero art comes from the user's video. |

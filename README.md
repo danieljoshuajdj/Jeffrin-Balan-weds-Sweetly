@@ -4,7 +4,7 @@ A standalone wedding invitation for Jeffrin Balan and Sweetly. Native HTML, CSS,
 
 ## Preview
 
-Run `npm run dev`, then open http://localhost:3000. The opening screen uses the supplied closed-envelope video frame. Tap anywhere to open. A direct section link such as `/#celebration` bypasses the cover, but refreshing the page always restarts at the opening gate from the top (any section hash is cleared).
+Run `npm run dev`, then open http://localhost:3000. The opening screen uses the supplied closed-envelope video frame. Tap anywhere to open: the preloaded muted intro video and background music start together from that tap (touch and click; music first, synchronously), the next tap retries the music if a phone blocks the first play, and a "Tap to replay animation" button plus an automatic fallback appear if a phone blocks the video. A direct section link such as `/#celebration` bypasses the cover, but refreshing the page always restarts at the opening gate from the top (any section hash is cleared).
 
 For deployment, upload `index.html`, `styles.css`, `script.js`, `data.js`, and `assets/` to a static host. `watercolor-love-story.zip` contains this standalone site and documentation. The original uploaded source images and development screenshots are excluded from the ZIP.
 
