@@ -1,0 +1,76 @@
+// Native CDP checks, using the frontend skill's isolated headless-Chrome approach.
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {spawn} from 'node:child_process';
+const chrome=['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
+const profile=fs.mkdtempSync(path.join(os.tmpdir(),'watercolor-qa-'));
+const child=spawn(chrome,['--headless=new',`--user-data-dir=${profile}`,'--remote-debugging-port=0','--no-first-run','--no-default-browser-check','--disable-extensions','--mute-audio','--disable-gpu','about:blank'],{stdio:'ignore',windowsHide:true});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+let socket;const results=[];const errors=[];
+const record=(name,passed,detail)=>{results.push({name,passed,detail});console.log(`${passed?'PASS':'FAIL'} ${name}${detail?' — '+JSON.stringify(detail):''}`);};
+try {
+  let port;
+  for(let i=0;i<150&&!port;i++){await delay(100);try{port=parseInt(fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8'));}catch{}}
+  if(!port)throw Error('Chrome startup timed out');
+  const info=await(await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+  socket=new WebSocket(info.webSocketDebuggerUrl);await new Promise((r,j)=>{socket.onopen=r;socket.onerror=j;});
+  let id=0;const pending=new Map();let session;
+  socket.onmessage=event=>{const msg=JSON.parse(event.data);if(msg.id){const p=pending.get(msg.id);if(p){clearTimeout(p.timer);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result);pending.delete(msg.id);}}if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);};
+  const send=(method,params={},sessionId=session)=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>reject(Error('Timed out: '+method)),20000);pending.set(n,{resolve,reject,timer});socket.send(JSON.stringify({id:n,method,params,sessionId}));});
+  const target=await send('Target.createTarget',{url:'about:blank'});session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId;
+  await send('Page.enable');await send('Runtime.enable');
+  const evaluate=async(expression)=>{const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails)throw Error(result.exceptionDetails.text);return result.result.value;};
+  const until=async(expression,timeout=8000)=>{const start=Date.now();while(Date.now()-start<timeout){if(await evaluate(expression))return true;await delay(100);}return false;};
+  const navigate=async(hash='')=>{await send('Page.navigate',{url:'http://localhost:3000/'+hash});await delay(700);await evaluate('document.fonts.ready');};
+  const metrics=async(width,height=844)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
+  const shot=async(name)=>{const {data}=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('shots/'+name,Buffer.from(data,'base64'));};
+  fs.mkdirSync('shots',{recursive:true});
+  await metrics(390);await navigate();
+  record('Cover starts closed, video paused, main inaccessible behind it',await evaluate("!document.querySelector('#cover').hidden && document.querySelector('#intro-video').paused && document.querySelector('#intro-video').currentTime===0 && document.querySelector('main').inert"));
+  await until("document.querySelector('#intro-video').readyState>=2");record('Intro video and music preload at page load, before opening',await evaluate("document.querySelector('#intro-video').readyState>=2 && document.querySelector('#intro-video').buffered.length>0 && !!document.querySelector('.music-toggle') && document.querySelector('.music-toggle').getAttribute('aria-pressed')==='false'"),await evaluate("({readyState:document.querySelector('#intro-video').readyState,buffered:document.querySelector('#intro-video').buffered.length?document.querySelector('#intro-video').buffered.end(0):0,music:document.querySelector('.music-toggle')?.textContent})"));
+  await shot('cover-390.png');
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:195,y:430,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:195,y:430,button:'left',clickCount:1});
+  await delay(500);
+  record('Opening tap starts inline muted video',await evaluate("document.querySelector('#cover').classList.contains('is-playing') && document.querySelector('#intro-video').muted && document.querySelector('#intro-video').playsInline && document.querySelector('#intro-video').currentTime>0"));
+  await until("document.querySelector('#cover').hidden");
+  record('Video hands off to accessible native hero',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert && document.activeElement.id==='hero-title'"),await evaluate("({time:document.querySelector('#intro-video').currentTime,duration:document.querySelector('#intro-video').duration,ended:document.querySelector('#intro-video').ended,focus:document.activeElement.id})"));
+  await shot('hero-390.png');
+  await evaluate("document.querySelector('#portrait-open').click()");
+  record('Portrait opens a modal',await evaluate("document.querySelector('#photo-dialog').open"));
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape'});
+  record('Escape closes portrait',await until("!document.querySelector('#photo-dialog').open",1000));
+  record('No skip-introduction or motion pause buttons rendered',await evaluate("!document.querySelector('#skip-intro') && !document.querySelector('#motion-toggle')"));
+  await evaluate("document.querySelector('#celebrate').click()");
+  record('Tap celebration creates a bounded petal burst',await evaluate("document.querySelectorAll('.celebration-particle').length===25"));await delay(2400);
+  record('Celebration cleans up its particles',await evaluate("document.querySelectorAll('.celebration-particle').length===0"));
+  record('Calendar uses the configured wedding date',await evaluate("document.querySelector('.wedding-day').textContent==='20' && document.querySelector('#calendar-month').textContent==='January' && new Date(window.WEDDING.dateISO).toISOString()==='2027-01-20T12:30:00.000Z'"));
+  const remaining=await evaluate("Math.floor((new Date(window.WEDDING.dateISO)-Date.now())/86400000)===Number(document.querySelector('[data-count=days]').textContent)");record('Countdown matches configured instant',remaining);
+  await evaluate("window.__ics='';window.__create=URL.createObjectURL;URL.createObjectURL=function(blob){blob.text().then(t=>window.__ics=t);return window.__create(blob)};document.querySelector('#save-date').click()");await delay(300);
+  record('Calendar download contains the correct UTC wedding time',await evaluate("window.__ics.includes('DTSTART:20270120T123000Z') && window.__ics.includes('BEGIN:VCALENDAR') && window.__ics.includes('Eden Hall')"));
+  record('No RSVP without configuration; supplied background music control appears after opening',await evaluate("document.querySelector('#rsvp-link').hidden && !!document.querySelector('.music-toggle') && /music/i.test(document.querySelector('.music-toggle').textContent)"));
+  for(const width of [300,390,768,1024,1440,4000]){
+    await metrics(width,width===4000?1200:width<600?844:900);await delay(250);
+    const geometry=await evaluate("({width:innerWidth,scroll:document.documentElement.scrollWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)})");
+    record(`No horizontal overflow or broken images at ${width}px`,geometry.scroll<=geometry.width&&geometry.broken.length===0,geometry);
+    await evaluate("document.querySelector('#countdown').scrollIntoView({behavior:'instant'})");await delay(1400);
+    record(`Calendar remains fully within viewport at ${width}px`,await evaluate("(()=>{const r=document.querySelector('.calendar-paper').getBoundingClientRect();return r.left>=0 && r.right<=innerWidth})()"));
+  }
+  await metrics(390);await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await navigate();
+  await evaluate("document.querySelector('#open-invitation').click()");await delay(100);
+  record('Reduced motion bypasses video immediately',await evaluate("document.querySelector('#cover').hidden && document.querySelector('#intro-video').currentTime===0 && document.querySelector('#intro-video').paused"));
+  await evaluate("document.querySelector('#celebrate').click()");
+  record('Reduced motion disables particle effects',await evaluate("document.querySelectorAll('.celebration-particle').length===0"));
+  await send('Emulation.setEmulatedMedia',{features:[]});await navigate();await evaluate("document.querySelector('#cover').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await delay(650);
+  record('Escape on the gate immediately unlocks content',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert"));
+  await navigate();await evaluate("document.querySelector('#open-invitation').click(); document.querySelector('#intro-video').dispatchEvent(new Event('error'))");await delay(650);
+  record('Playback error safely unlocks content',await evaluate("document.querySelector('#cover').hidden && !document.querySelector('main').inert"));
+  await navigate('#celebration');record('Deep links bypass the cover',await evaluate("!document.body.classList.contains('cover-visible')"));
+  await send('Page.reload');await delay(700);record('Refresh returns to the opening gate at the top, hash cleared',await evaluate("!document.querySelector('#cover').hidden && document.body.classList.contains('cover-visible') && document.querySelector('main').inert && scrollY===0 && location.hash===''"),await evaluate("({scrollY,hash:location.hash,type:performance.getEntriesByType('navigation')[0]?.type})"));
+  await evaluate("document.querySelector('#cover').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await delay(700);record('Opening after a refresh lands at the top of the site',await evaluate("document.querySelector('#cover').hidden && scrollY===0 && !document.querySelector('main').inert"));
+  await evaluate("window.scrollTo({top:2500,behavior:'instant'})");await until("scrollY>2000");await send('Page.reload');await delay(700);record('Refresh after scrolling without a hash also returns to the opening gate at the top',await evaluate("!document.querySelector('#cover').hidden && document.body.classList.contains('cover-visible') && scrollY===0"),await evaluate("({scrollY,hash:location.hash})"));
+  record('No JavaScript exceptions',errors.length===0,errors);
+  fs.writeFileSync('shots/functional-results.json',JSON.stringify({results,errors},null,2));
+  await send('Browser.close',{},undefined).catch(()=>{});
+  if(results.some(r=>!r.passed))process.exitCode=1;
+} finally {socket?.close();child.kill();}

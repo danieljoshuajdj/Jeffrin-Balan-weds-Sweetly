@@ -1,0 +1,192 @@
+{
+  "results": [
+    {
+      "name": "Cover starts closed, video paused, main inaccessible behind it",
+      "passed": true
+    },
+    {
+      "name": "Intro video and music preload at page load, before opening",
+      "passed": true,
+      "detail": {
+        "readyState": 4,
+        "buffered": 2.872375,
+        "music": "♪ Play music"
+      }
+    },
+    {
+      "name": "Opening tap starts inline muted video",
+      "passed": true
+    },
+    {
+      "name": "Video hands off to accessible native hero",
+      "passed": true,
+      "detail": {
+        "time": 2.872375,
+        "duration": 2.872375,
+        "ended": true,
+        "focus": "hero-title"
+      }
+    },
+    {
+      "name": "Portrait opens a modal",
+      "passed": true
+    },
+    {
+      "name": "Escape closes portrait",
+      "passed": true
+    },
+    {
+      "name": "No skip-introduction or motion pause buttons rendered",
+      "passed": true
+    },
+    {
+      "name": "Tap celebration creates a bounded petal burst",
+      "passed": true
+    },
+    {
+      "name": "Celebration cleans up its particles",
+      "passed": true
+    },
+    {
+      "name": "Calendar uses the configured wedding date",
+      "passed": true
+    },
+    {
+      "name": "Countdown matches configured instant",
+      "passed": true
+    },
+    {
+      "name": "Calendar download contains the correct UTC wedding time",
+      "passed": true
+    },
+    {
+      "name": "No RSVP without configuration; supplied background music control appears after opening",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow or broken images at 300px",
+      "passed": true,
+      "detail": {
+        "width": 300,
+        "scroll": 300,
+        "broken": []
+      }
+    },
+    {
+      "name": "Calendar remains fully within viewport at 300px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow or broken images at 390px",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scroll": 390,
+        "broken": []
+      }
+    },
+    {
+      "name": "Calendar remains fully within viewport at 390px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow or broken images at 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "scroll": 753,
+        "broken": []
+      }
+    },
+    {
+      "name": "Calendar remains fully within viewport at 768px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow or broken images at 1024px",
+      "passed": true,
+      "detail": {
+        "width": 1024,
+        "scroll": 1009,
+        "broken": []
+      }
+    },
+    {
+      "name": "Calendar remains fully within viewport at 1024px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow or broken images at 1440px",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "scroll": 1425,
+        "broken": []
+      }
+    },
+    {
+      "name": "Calendar remains fully within viewport at 1440px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow or broken images at 4000px",
+      "passed": true,
+      "detail": {
+        "width": 4000,
+        "scroll": 3985,
+        "broken": []
+      }
+    },
+    {
+      "name": "Calendar remains fully within viewport at 4000px",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion bypasses video immediately",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion disables particle effects",
+      "passed": true
+    },
+    {
+      "name": "Escape on the gate immediately unlocks content",
+      "passed": true
+    },
+    {
+      "name": "Playback error safely unlocks content",
+      "passed": true
+    },
+    {
+      "name": "Deep links bypass the cover",
+      "passed": true
+    },
+    {
+      "name": "Refresh returns to the opening gate at the top, hash cleared",
+      "passed": true,
+      "detail": {
+        "scrollY": 0,
+        "hash": "",
+        "type": "reload"
+      }
+    },
+    {
+      "name": "Opening after a refresh lands at the top of the site",
+      "passed": true
+    },
+    {
+      "name": "Refresh after scrolling without a hash also returns to the opening gate at the top",
+      "passed": true,
+      "detail": {
+        "scrollY": 0,
+        "hash": ""
+      }
+    },
+    {
+      "name": "No JavaScript exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

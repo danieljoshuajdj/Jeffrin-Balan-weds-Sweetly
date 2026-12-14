@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="With love and God's blessings, join Jeffrin Balan and Sweetly to celebrate their wedding at Eden Hall, Nagercoil.">
+  <title>Jeffrin & Sweetly · A celebration of love</title>
+  <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/final-frame.webp" as="image">
+  <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="heart" viewBox="0 0 32 32"><path d="M16 27C11 23 3 17 3 10 3 2 13 1 16 8 19 1 29 2 29 10 29 17 21 23 16 27Z"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path d="M16 1c1 11 4 14 15 15-11 1-14 4-15 15C15 20 12 17 1 16 12 15 15 12 16 1Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="rings" viewBox="0 0 80 64"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="29" cy="38" r="19"/><circle cx="51" cy="38" r="19"/><path d="m25 16-4-7 8-6 8 6-4 7M21 9h16M29 3v13M52 5v7m-4-3h8"/></g></symbol>
+    <symbol id="pin" viewBox="0 0 40 48"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 45S4 28 4 18a16 16 0 0 1 32 0c0 10-16 27-16 27Z"/><circle cx="20" cy="18" r="5"/></g></symbol>
+  </defs></svg>
+
+  <div id="cover" class="cover" hidden role="dialog" aria-modal="true" aria-label="Open the wedding invitation">
+    <video id="intro-video" class="cinema-frame" muted playsinline preload="auto" poster="assets/first-frame.webp" aria-hidden="true"><source src="assets/intro.mp4" type="video/mp4"></video>
+    <button id="open-invitation" class="cover-open" aria-label="Open our wedding invitation">
+      <span class="cover-top"><span class="eyebrow">THE WEDDING INVITATION</span><span class="cover-monogram">J <i>&</i> S</span></span>
+      <span class="cover-bottom"><span class="script">You’re invited</span><span class="open-label">TAP TO OPEN OUR INVITATION <span>↗</span></span></span>
+    </button>
+  </div>
+
+  <header class="site-header" id="top">
+    <a href="#home" class="monogram" aria-label="Jeffrin and Sweetly, home">J<span>&</span>S<span class="brand-dot">.</span></a>
+    <nav aria-label="Invitation sections"><a href="#invitation">The invitation</a><a href="#celebration">The celebration</a><a href="#countdown">The countdown</a></nav>
+    <a href="#celebration" class="header-date">20 <span>·</span> 01 <span>·</span> 27 <svg><use href="#heart"/></svg></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="cinema-frame final-frame" src="assets/final-frame.webp" alt="" fetchpriority="high">
+      <div class="stage-fan fan-left" aria-hidden="true"></div><div class="stage-fan fan-right" aria-hidden="true"></div><div class="hero-side hero-side-left" aria-hidden="true"><span class="vertical-note">A LOVE TO CHERISH, A DAY TO REMEMBER</span>
+</div>
+      <div class="hero-side hero-side-right" aria-hidden="true"><span class="script side-note">The beginning<br>of forever</span><svg class="loop-trail" viewBox="0 0 180 230"><path d="M18 10c120 10 145 85 90 89s-32-61 13-26c88 68-46 121-63 132m-5-17 4 20 20-5"/></svg><span class="vertical-note">NAGERCOIL · JANUARY 2027</span></div>
+      <div class="hero-content">
+        <div class="hero-verse"><span class="tiny-cross" aria-hidden="true">✝</span><p>“<span data-field="verse">What therefore God hath joined together,<br>let not man put asunder.</span>”</p><span class="eyebrow" data-field="verseReference">MARK 10:9</span></div>
+        <p class="eyebrow hero-kicker">WITH GRATEFUL HEARTS, WE’RE GETTING MARRIED</p>
+        <h1 id="hero-title" tabindex="-1"><span data-field="groom">Jeffrin Balan</span><span class="hero-amp">&</span><span data-field="bride">Sweetly</span></h1>
+        <div class="hero-date"><span class="date-line" data-field="displayDate">Wednesday, 20 January 2027</span><span data-field="time">6 PM onwards</span></div>
+        <p class="hero-place"><span data-field="venue">Eden Hall</span><span data-field="location">Derik Junction, Nagercoil</span></p>
+        <a class="scroll-cue" href="#invitation"><span>OUR FOREVER STARTS HERE</span><span class="scroll-line" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero-petals" aria-hidden="true" data-ambient><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="invitation section-pad" id="invitation" aria-labelledby="invitation-title">
+      <div class="section-heading" data-reveal><span class="eyebrow">WITH LOVE FROM US</span><h2 id="invitation-title">Our <em>invitation.</em></h2><span class="script heading-note">This will be one of them.</span></div>
+      <div class="invitation-composition wrap">
+        <div class="portrait-scene" data-reveal="paper">
+          <span class="stage-halo" aria-hidden="true"></span><span class="portrait-orbit" aria-hidden="true"></span>
+          <button class="portrait-print" id="portrait-open" aria-label="View the portrait of Jeffrin and Sweetly"><img src="assets/couple-preview.webp" alt="Illustrated portrait of Jeffrin and Sweetly standing back to back in their wedding attire" loading="lazy" width="650" height="975"><span class="portrait-caption script">Together, by His grace.</span><span class="photo-expand" aria-hidden="true">↗</span></button>
+          
+<span class="handwritten-note script">a lifetime of us <svg viewBox="0 0 110 50"><path d="M5 5c40 3 70 42 92 32m-15-3 15 4-6 9"/></svg></span>
+        </div>
+        <article class="letter" data-reveal="unfold">
+          <span class="letter-number">A WEDDING INVITATION</span><svg class="letter-rings" aria-hidden="true"><use href="#rings"/></svg>
+          <p class="letter-intro">Together with love and God’s blessings,<br>we joyfully invite you to celebrate<br>the wedding of</p>
+          <h3><span data-field="groom">Jeffrin Balan</span><span class="script">and</span><span data-field="bride">Sweetly</span></h3>
+          <svg class="ink-flourish" viewBox="0 0 240 55" aria-hidden="true"><path d="M5 35c35-33 53 22 88 0s20-45 27-26c7-19 33 2 6 22-8 8-10 8-6 8 25-22 73 16 115-9"/></svg>
+          <p>Your presence, prayers and blessings will make<br class="desktop-break"> our special day even more memorable.</p>
+          <span class="script letter-signoff">With all our love</span><span class="wax-seal" aria-hidden="true">J<span>&</span>S</span>
+        </article>
+      </div>
+      <div class="palette-thread" aria-hidden="true"><span></span><span></span><svg><use href="#heart"/></svg><span></span><span></span></div>
+    </section>
+
+    <section class="celebration section-pad" id="celebration" aria-labelledby="celebration-title">
+      <div class="section-heading" data-reveal><span class="eyebrow">THE CELEBRATION</span><h2 id="celebration-title">Meet us at <em>“I do.”</em></h2><p>A beautiful evening. Our favourite people. You.</p></div>
+      <div class="event-composition wrap" data-reveal="unfold">
+        <div class="event-date-panel"><span class="script">Save our date</span><span class="event-month" data-date-part="month">JANUARY</span><span class="event-day" data-date-part="day">20</span><span class="event-year" data-date-part="year">2027</span><div class="event-date-bottom"><span data-date-part="weekday">WEDNESDAY</span><svg aria-hidden="true"><use href="#heart"/></svg><span data-field="time">6 PM onwards</span></div></div>
+        <div class="event-details"><span class="event-stamp" aria-hidden="true"><svg><use href="#rings"/></svg></span><span class="eyebrow">THE WEDDING CELEBRATION</span><h3 data-field="venue">Eden Hall</h3><p data-field="location">Derik Junction, Nagercoil</p><span class="fine-rule"></span><p class="event-message">Come for the vows.<br>Stay for the memories.</p><div class="event-actions"><a class="button button-olive" id="directions" href="https://www.google.com/maps/search/?api=1&query=Eden+Hall+Derik+Junction+Nagercoil" target="_blank" rel="noopener noreferrer">Get directions <svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="text-button" id="save-date">Add to calendar <span aria-hidden="true">+</span></button></div></div>
+        <span class="event-perforation" aria-hidden="true"></span>
+
+      </div>
+      <p class="script event-note" data-reveal>We’ve saved a little place for you in our big day.</p>
+      <svg class="ribbon-divider" viewBox="0 0 600 70" aria-hidden="true" data-reveal><path class="ribbon-back" d="M5 40c70-55 100 45 170 0S280 5 300 36s50 13 35-9-39 5-20 18 85-50 145-11 100 12 135-9"/><path class="ribbon-front" d="M5 40c70-55 100 45 170 0S280 5 300 36s50 13 35-9-39 5-20 18 85-50 145-11 135-9"/></svg>
+    </section>
+
+    <section class="countdown section-pad" id="countdown" aria-labelledby="countdown-title">
+      <div class="countdown-layout wrap">
+        <div class="countdown-copy" data-reveal><span class="eyebrow">SAVE THE DATE</span><h2 id="countdown-title">Counting down<br>to <em>forever.</em></h2><p>Until we say “I do”,<br>and a new chapter begins.</p><div class="countdown-digits" role="timer" aria-label="Time until the wedding"><div><span data-count="days">—</span><small>DAYS</small></div><b>:</b><div><span data-count="hours">—</span><small>HOURS</small></div><b>:</b><div><span data-count="minutes">—</span><small>MINS</small></div><b>:</b><div><span data-count="seconds">—</span><small>SECS</small></div></div><p id="countdown-status" class="countdown-status" aria-live="polite"></p><span class="script countdown-note">One date. A thousand butterflies.</span></div>
+        <div class="calendar-scene" data-reveal="paper"><span class="calendar-tape" aria-hidden="true"></span><div class="calendar-paper"><div class="calendar-heading"><span class="script" id="calendar-month">January</span><span data-date-part="year">2027</span></div><div class="calendar-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="calendar-grid" id="calendar-grid" role="img" aria-label="January 2027 calendar, with our wedding on the 20th circled"></div><p class="script calendar-footnote">Our favourite day, already.</p></div><svg class="calendar-heart" aria-hidden="true" data-ambient><use href="#heart"/></svg><span class="calendar-caption script">The start of always <span aria-hidden="true">↖</span></span></div>
+      </div>
+    </section>
+
+    <section class="closing section-pad" id="with-love" aria-labelledby="closing-title">
+      
+
+
+      <div class="closing-content" data-reveal><span class="eyebrow">WITH LOVE AND GRATITUDE</span><svg class="closing-heart" aria-hidden="true"><use href="#heart"/></svg><h2 id="closing-title"><span data-field="groom">Jeffrin Balan</span><span class="script">&</span><span data-field="bride">Sweetly</span></h2><p>Your presence, prayers and blessings<br>mean the world to us.</p><span class="script closing-note">We can’t wait to celebrate with you.</span><button class="button button-rose" id="celebrate">A little love, just for you <svg aria-hidden="true"><use href="#heart"/></svg></button><span id="celebration-status" class="sr-only" aria-live="polite"></span><a class="button button-olive" id="rsvp-link" hidden>Respond to our invitation <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="closing-sparkles" aria-hidden="true" data-ambient><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+    </section>
+  </main>
+  <footer><a href="#home" class="monogram">J<span>&</span>S<span class="brand-dot">.</span></a><p>Made with love. Meant to be treasured.</p><a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a></footer>
+  <div id="celebration-layer" aria-hidden="true"></div>
+  <dialog id="photo-dialog" aria-label="Portrait of Jeffrin and Sweetly"><button id="close-photo" aria-label="Close portrait">×</button><img src="assets/couple.webp" alt="Jeffrin and Sweetly in their wedding attire" loading="lazy" width="1000" height="1500"></dialog>
+  <noscript><style>.cover,#save-date,#celebrate{display:none!important}</style></noscript>
+</body>
+</html>

@@ -1,0 +1,304 @@
+{
+ "page": "http://localhost:3000/#home",
+ "partial": false,
+ "results": [
+  {
+   "w": 1440,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "7/8 %",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "total transfer",
+     "value": "475.3 KiB",
+     "verdict": "PASS",
+     "note": "html 31.8K  css 31.6K  js 12.1K  font 140.7K  img 226.9K  other 32.1K"
+    },
+    {
+     "name": "requests",
+     "value": 11,
+     "verdict": "PASS",
+     "note": "11 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "226.9 KiB",
+     "verdict": "PASS",
+     "note": "3 files"
+    },
+    {
+     "name": "largest image",
+     "value": "138.2 KiB",
+     "verdict": "PASS",
+     "note": "assets/couple-preview.webp"
+    },
+    {
+     "name": "JS parsed",
+     "value": "11.6 KiB",
+     "verdict": "PASS",
+     "note": "2 files, 12.1K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "31.6 KiB",
+     "verdict": "PASS",
+     "note": "1 files"
+    },
+    {
+     "name": "font families",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "Cormorant, Allura"
+    },
+    {
+     "name": "font files",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "140.7K"
+    },
+    {
+     "name": "font bytes",
+     "value": "140.7 KiB",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0 contexts made in all"
+    },
+    {
+     "name": "long tasks",
+     "value": 1,
+     "verdict": "PASS",
+     "note": "runs 1, , max 164ms"
+    },
+    {
+     "name": "blocking time",
+     "value": "114 ms",
+     "verdict": "PASS",
+     "note": "runs 1,  ms; at load 114ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "376 ms",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "376 ms",
+     "verdict": "PASS",
+     "note": "img.cinema-frame"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.000",
+     "verdict": "PASS",
+     "note": "at load 0.000"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "page height",
+     "value": "5.3 screens",
+     "verdict": "PASS",
+     "note": "DOM 575 nodes"
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "7/8 %",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "total transfer",
+     "value": "474.9 KiB",
+     "verdict": "PASS",
+     "note": "html 31.8K  css 31.6K  js 12.1K  font 140.7K  img 226.9K  other 31.8K"
+    },
+    {
+     "name": "requests",
+     "value": 10,
+     "verdict": "PASS",
+     "note": "10 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "226.9 KiB",
+     "verdict": "PASS",
+     "note": "3 files"
+    },
+    {
+     "name": "largest image",
+     "value": "138.2 KiB",
+     "verdict": "PASS",
+     "note": "assets/couple-preview.webp"
+    },
+    {
+     "name": "JS parsed",
+     "value": "11.6 KiB",
+     "verdict": "PASS",
+     "note": "2 files, 12.1K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "31.6 KiB",
+     "verdict": "PASS",
+     "note": "1 files"
+    },
+    {
+     "name": "font families",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "Cormorant, Allura"
+    },
+    {
+     "name": "font files",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "140.7K"
+    },
+    {
+     "name": "font bytes",
+     "value": "140.7 KiB",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0 contexts made in all"
+    },
+    {
+     "name": "long tasks",
+     "value": 1,
+     "verdict": "PASS",
+     "note": "runs 1, , max 121ms"
+    },
+    {
+     "name": "blocking time",
+     "value": "71 ms",
+     "verdict": "PASS",
+     "note": "runs 1,  ms; at load 71ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "220 ms",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "220 ms",
+     "verdict": "PASS",
+     "note": "img.cinema-frame"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.000",
+     "verdict": "PASS",
+     "note": "at load 0.000"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "page height",
+     "value": "6.5 screens",
+     "verdict": "PASS",
+     "note": "DOM 575 nodes"
+    }
+   ]
+  }
+ ]
+}

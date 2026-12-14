@@ -1,0 +1,7 @@
+{
+  "name": "watercolor-love-story",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A native, mobile-first watercolor wedding invitation",
+  "scripts": { "dev": "node server.mjs", "start": "node server.mjs", "check": "node --check script.js && node --check data.js && node --check server.mjs" }
+}
