@@ -18,6 +18,8 @@ Background music plays behind the invitation from `assets/background-music.mp3` 
 
 RSVP is optional: set `rsvpUrl` to your real hosted response form. Empty configuration renders no RSVP action. No responses are stored or simulated, and the decorative celebration button never implies RSVP submission.
 
+Footer: the Invite Lime brand block (icon + wordmark on a shared plate, "Made with Invite Lime" / "Create your invite with Invite Lime.") sits on top — copied from sibling template-20; see `ASSET-SOURCES.md` — with the wishes contact below it: "To create your wishes, use this number +91 87548 60740", Invite Lime's own contact number shown to capture leads from viewers who want an invite made. The buttons are "Chat with Invite Lime on WhatsApp" (`wa.me/918754860740`, prefilled "Hello Invite Lime, I want to create my invite" message) and "Call Invite Lime +91 87548 60740" (`tel:`).
+
 ## Design and motion
 
 - Ivory foundation, sage and olive greens, champagne and warm beige, blush, soft peach and deeper rose accents.

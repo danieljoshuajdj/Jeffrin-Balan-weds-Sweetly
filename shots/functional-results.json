@@ -64,6 +64,14 @@
       "passed": true
     },
     {
+      "name": "Footer offers Invite Lime WhatsApp and call actions to its contact number",
+      "passed": true
+    },
+    {
+      "name": "Footer carries the Invite Lime brand block with loaded logo",
+      "passed": true
+    },
+    {
       "name": "No horizontal overflow or broken images at 300px",
       "passed": true,
       "detail": {
